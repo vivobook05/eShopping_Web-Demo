@@ -1,0 +1,162 @@
+﻿@model IEnumerable<eShopping_Web.Models.SanPham>
+
+<!-- ==================== HOME WRAPPER (SIDEBAR + BANNER NHỎ) ==================== -->
+<div class="home-wrapper">
+
+    <div class="row mt-4">
+
+        <!-- ================= SIDEBAR ================= -->
+        <div class="col-lg-3 col-md-4">
+
+            <!-- Hỗ trợ -->
+            <div class="support-box mb-4">
+                <h5 class="support-title">💬 Hỗ trợ trực tuyến</h5>
+
+                <div class="support-item">
+                    <i class="fa-solid fa-headset"></i>
+                    <div>
+                        <strong>Tư vấn 1:</strong> 0972 850 054
+                        <div class="s-text">Ms. Tuan </div>
+                    </div>
+                </div>
+
+                <div class="support-item">
+                    <i class="fa-solid fa-phone-volume"></i>
+                    <div>
+                        <strong>Tư vấn 2:</strong> 0987 654 321
+                        <div class="s-text">Mr. Dai</div>
+                    </div>
+                </div>
+
+                <div class="support-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <strong>Email:</strong> support@eshopping.vn
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sản phẩm nổi bật -->
+            <div class="featured-box">
+                <h5 class="featured-title">⭐ Sản phẩm nổi bật</h5>
+
+                @foreach (var sp in Model.Take(3))
+                {
+                    <div class="featured-item">
+                        <img src="@sp.HinhAnh" />
+                        <div>
+                            <p class="f-name">@sp.TenSP</p>
+                            <p class="f-price">@String.Format("{0:N0} đ", sp.DonGia)</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- ================= BANNER NHỎ BÊN PHẢI ================= -->
+        <div class="col-lg-9 col-md-8">
+            <div class="promo-small">
+                <img src="/Content/images/banner-noel.png" />
+            </div>
+        </div>
+
+    </div> <!-- row -->
+</div> <!-- home-wrapper -->
+<!-- ==================== MINI SLIDER ==================== -->
+<div class="mini-slider-section">
+    <div class="mini-slider-container">
+
+        <button class="mini-slide-btn prev-btn"><i class="fa-solid fa-chevron-left"></i></button>
+
+        <div class="mini-slider-wrapper">
+            @foreach (var sp in Model.Take(10))
+            {
+                <div class="mini-slide-item">
+                    <img src="@sp.HinhAnh" />
+                    <p class="mini-slide-name">@sp.TenSP</p>
+                    <p class="mini-slide-price">@String.Format("{0:N0} đ", sp.DonGia)</p>
+                </div>
+            }
+        </div>
+
+        <button class="mini-slide-btn next-btn"><i class="fa-solid fa-chevron-right"></i></button>
+
+    </div>
+</div>
+
+
+
+<!-- ===================================================== -->
+<!--            FULL-WIDTH PRODUCT SECTIONS               -->
+<!-- ===================================================== -->
+
+<div class="product-full">
+
+    <!-- ================ SẢN PHẨM MỚI ================ -->
+    <section class="home-section">
+        <h4 class="section-title">✨ Sản phẩm mới</h4>
+
+        <div class="product-row">
+            @foreach (var sp in Model)
+            {
+                <div class="product-box">
+                    <div class="sale-badge">NEW</div>
+
+                    <img class="prod-img" src="@sp.HinhAnh" alt="@sp.TenSP" />
+
+                    <div class="prod-name">@sp.TenSP</div>
+
+                    <div class="price-group">
+                        <span class="prod-price">@String.Format("{0:N0} đ", sp.DonGia)</span>
+                    </div>
+
+                    <div style="font-size:13px; color:#777; margin-top:4px;">
+                        ★★★★★ <span>(120)</span>
+                    </div>
+
+                    <div class="prod-actions">
+                        <a href="@Url.Action("ChiTiet","SanPham", new { id = sp.MaSP })" class="btn-view">Xem</a>
+                        <a href="@Url.Action("AddToCart","Cart", new { id = sp.MaSP })" class="btn-buy">Mua</a>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+
+
+    <!-- 🔥 KHUYẾN MÃI -->
+    <h4 class="section-title">🔥 Sản phẩm khuyến mãi</h4>
+
+    <div class="product-row">
+        @foreach (var sp in Model.Skip(4).Take(8))
+        {
+            <div class="product-box">
+                <span class="sale-badge">-20%</span>
+
+                <img src="@sp.HinhAnh" class="prod-img" />
+
+                <div class="prod-name">@sp.TenSP</div>
+
+                <div class="price-group">
+                    <span class="prod-price">@String.Format("{0:N0} đ", sp.DonGia)</span>
+                    <span class="old-price">@String.Format("{0:N0} đ", sp.DonGia)</span>
+                </div>
+
+                <div class="prod-actions">
+                    <a href="/SanPham/ChiTiet/@sp.MaSP" class="btn-view">Xem</a>
+                    <a href="/GioHang/Them?maSP=@sp.MaSP" class="btn-buy">Mua ngay</a>
+                </div>
+            </div>
+        }
+    </div>
+
+</div> <!-- product-full -->
+<!-- ==================== SLIDER JS ==================== -->
+<script>
+    const slider = document.querySelector('.mini-slider-wrapper');
+    const prevBtn = document.querySelector('.prev-btn');
+    const nextBtn = document.querySelector('.next-btn');
+
+    nextBtn.addEventListener('click', () => slider.scrollLeft += 250);
+    prevBtn.addEventListener('click', () => slider.scrollLeft -= 250);
+</script>

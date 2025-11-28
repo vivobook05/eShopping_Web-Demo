@@ -1,0 +1,24 @@
+﻿@model eShopping_Web.Models.SanPham
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h3>✏ Sửa sản phẩm</h3>
+
+<form method="post" class="mt-3">
+
+    <input type="hidden" name="MaSP" value="@Model.MaSP" />
+
+    <label>Tên sản phẩm</label>
+    <input name="TenSP" class="form-control mb-2" value="@Model.TenSP" required />
+
+    <label>Giá bán</label>
+    <input name="GiaBan" type="number" class="form-control mb-2"
+           value="@Model.DonGia" required />
+
+    <label>Số lượng tồn</label>
+    <input name="SoLuongTon" type="number" class="form-control mb-2"
+           value="@Model.SoLuongTon" required />
+
+    <button class="btn btn-primary mt-2">Cập nhật</button>
+</form>

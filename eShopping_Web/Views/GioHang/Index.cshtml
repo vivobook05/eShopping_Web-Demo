@@ -1,0 +1,36 @@
+﻿@model List<eShopping_Web.Models.CartItem>
+
+
+<h2>Giỏ hàng</h2>
+
+@if (!Model.Any())
+{
+    <p>Giỏ hàng của bạn đang trống.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <tr>
+            <th>Hình</th>
+            <th>Sản phẩm</th>
+            <th>Đơn giá</th>
+            <th>Số lượng</th>
+            <th>Thành tiền</th>
+            <th></th>
+        </tr>
+
+        @foreach (var sp in Model)
+        {
+            <tr>
+                <td><img src="@sp.HinhAnh" width="70" /></td>
+                <td>@sp.TenSP</td>
+                <td>@String.Format("{0:N0} đ", sp.DonGia)</td>
+                <td>@sp.SoLuong</td>
+                <td>@String.Format("{0:N0} đ", sp.ThanhTien)</td>
+                <td><a href="/GioHang/Xoa?maSP=@sp.MaSP" class="btn btn-danger btn-sm">Xóa</a></td>
+            </tr>
+        }
+    </table>
+
+    <a href="/DatHang/ThanhToan" class="btn btn-success">Tiến hành đặt hàng</a>
+}
